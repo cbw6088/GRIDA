@@ -24,7 +24,8 @@ type QuoteField =
   | "existingWallpaper"
   | "schedule"
   | "location"
-  | "note";
+  | "note"
+  | "privacyConsent";
 
 export type QuoteFormState = {
   status: "idle" | "success" | "error";
@@ -117,6 +118,9 @@ export async function submitQuoteRequest(
   }
   if (note.length > 1000) {
     fieldErrors.note = "내용은 1000자 안으로 입력해 주세요.";
+  }
+  if (readText(formData, "privacyConsent") !== "on") {
+    fieldErrors.privacyConsent = "개인정보 수집·이용에 동의해 주세요.";
   }
   if (wallpaper && !isWallpaper(wallpaper)) {
     return {

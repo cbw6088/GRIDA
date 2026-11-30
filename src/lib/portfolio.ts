@@ -68,8 +68,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 6955-1",
     preview: {
-      src: "/portfolio/관악구 26-11-27/안방/시공전후_안방_SNS.jpg",
-      alt: "관악구 주거공간 안방 시공 전후",
+      src: "/portfolio/관악구 26-11-27/안방/시공후_안방.JPG",
+      alt: "관악구 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "17평",
@@ -125,8 +125,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "실크",
     wallpaperProduct: "제일벽지 552-2, 552-4",
     preview: {
-      src: "/portfolio/청담동 26-11-26/거실/시공전후_거실_SNS.jpg",
-      alt: "청담동 주거공간 거실 시공 전후",
+      src: "/portfolio/청담동 26-11-26/거실/시공후_거실.JPG",
+      alt: "청담동 주거공간 거실 시공 후 내부",
     },
     details: {
       area: "12평",
@@ -171,8 +171,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "강동구",
     wallpaper: "소폭합지",
     preview: {
-      src: "/portfolio/강동구 26-11-21/안방/시공전후_안방_SNS.jpg",
-      alt: "강동구 주거공간 안방 시공 전후",
+      src: "/portfolio/강동구 26-11-21/안방/시공후_안방.JPG",
+      alt: "강동구 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "9평",
@@ -219,8 +219,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 6961-3",
     preview: {
-      src: "/portfolio/강남구 26-11-20/시공전후_안방_SNS.jpg",
-      alt: "강남구 주거공간 안방 시공 전후",
+      src: "/portfolio/강남구 26-11-20/안방/시공후_안방1.JPG",
+      alt: "강남구 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "12평",
@@ -266,8 +266,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 6984-1",
     preview: {
-      src: "/portfolio/서초구 26-11-18/시공전후_거실_SNS.jpg",
-      alt: "서초구 주거공간 거실 시공 전후",
+      src: "/portfolio/서초구 26-11-18/거실/시공후_거실1.JPG",
+      alt: "서초구 주거공간 거실 시공 후 내부",
     },
     details: {
       area: "23평",
@@ -333,8 +333,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 6965-2",
     preview: {
-      src: "/portfolio/도봉구 26-10-26/시공전후_안방_SNS.jpg",
-      alt: "도봉구 주거공간 안방 시공 전후",
+      src: "/portfolio/도봉구 26-10-26/안방/시공후_안방1.JPG",
+      alt: "도봉구 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "12평",
@@ -390,8 +390,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 6984-4",
     preview: {
-      src: "/portfolio/노원구 26-10-22/시공전후_거실_SNS.jpg",
-      alt: "노원구 주거공간 거실 시공 전후",
+      src: "/portfolio/노원구 26-10-22/거실/시공후_거실.JPG",
+      alt: "노원구 주거공간 거실 시공 후 내부",
     },
     details: {
       area: "13평",
@@ -426,8 +426,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "광진구 구의동",
     wallpaper: "광폭합지",
     preview: {
-      src: "/portfolio/구의동 26-10-21/시공전후_안방_SNS.jpg",
-      alt: "구의동 주거공간 안방 시공 전후",
+      src: "/portfolio/구의동 26-10-21/안방/시공후_안방1.JPG",
+      alt: "구의동 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "15평",
@@ -483,8 +483,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "소폭합지",
     wallpaperProduct: "660-2",
     preview: {
-      src: "/portfolio/은평구 26-10-17/시공전후_안방_SNS.jpg",
-      alt: "은평구 주거공간 안방 시공 전후",
+      src: "/portfolio/은평구 26-10-17/안방/시공후_안방1.JPG",
+      alt: "은평구 주거공간 안방 시공 후 내부",
     },
     details: {
       area: "13평",
@@ -531,8 +531,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "광폭합지",
     wallpaperProduct: "제일벽지 1986-2",
     preview: {
-      src: "/portfolio/중곡동 26-10-14,15/시공전후_사무실_SNS.jpg",
-      alt: "중곡동 상업공간 사무실 시공 전후",
+      src: "/portfolio/중곡동 26-10-14,15/사무실/시공후_사무실1.JPG",
+      alt: "중곡동 상업공간 사무실 시공 후 내부",
     },
     details: {
       area: "34평",
@@ -569,8 +569,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "실크",
     wallpaperProduct: "제일벽지 K114-1",
     preview: {
-      src: "/portfolio/오금동 26-10-9,10/시공전후_거실_SNS.jpg",
-      alt: "오금동 주거공간 거실 시공 전후",
+      src: "/portfolio/오금동 26-10-9,10/거실/시공후_거실1.JPG",
+      alt: "오금동 주거공간 거실 시공 후 내부",
     },
     details: {
       area: "18평",
@@ -626,8 +626,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     wallpaper: "실크",
     wallpaperProduct: "제일벽지 K114-1",
     preview: {
-      src: "/portfolio/하남 26-10-8/시공전후_SNS.jpg",
-      alt: "하남 주거공간 원룸 시공 전후",
+      src: "/portfolio/하남 26-10-8/시공후1.JPG",
+      alt: "하남 주거공간 시공 후 창가 쪽 내부",
     },
     sections: [
       {
@@ -652,8 +652,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 강남구 역삼동",
     wallpaper: "소폭합지",
     preview: {
-      src: "/portfolio/역삼동 26-09-23,29/시공전후_거실_SNS.jpg",
-      alt: "역삼동 고시텔 101호 거실 시공 전후",
+      src: "/portfolio/역삼동 26-09-23,29/101호/거실/시공후_거실1.JPG",
+      alt: "역삼동 고시텔 101호 거실 시공 후 내부",
     },
     sections: [
       {
@@ -759,8 +759,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 송파구 풍납동",
     wallpaper: "실크",
     preview: {
-      src: "/portfolio/풍납동26-09-18/시공전후_안방_SNS.jpg",
-      alt: "풍납동 주거공간 안방 시공 전후",
+      src: "/portfolio/풍납동26-09-18/작은방/작은방_시공후2.JPG",
+      alt: "풍납동 주거공간 작은방 시공 후 내부",
     },
     sections: [
       {
@@ -810,8 +810,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 이태원",
     wallpaper: "광폭합지",
     preview: {
-      src: "/portfolio/이태원26-09-19/시공전후_안방_SNS.jpg",
-      alt: "이태원 주거공간 안방 시공 전후",
+      src: "/portfolio/이태원26-09-19/안방/안방_작업후1.JPG",
+      alt: "이태원 주거공간 안방 시공 후 내부",
     },
     sections: [
       {
@@ -853,8 +853,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 서초구",
     wallpaper: "소폭합지",
     preview: {
-      src: "/portfolio/서초구26-09-06/거실/시공전후_거실_SNS.jpg",
-      alt: "서초구 주거공간 거실 시공 전후",
+      src: "/portfolio/서초구26-09-06/거실/시공후_거실1.JPG",
+      alt: "서초구 주거공간 거실 시공 후 내부",
     },
     sections: [
       {
@@ -910,8 +910,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 송파구",
     wallpaper: "광폭합지",
     preview: {
-      src: "/portfolio/송파구26-09-05,07/시공전후_거실_SNS.jpg",
-      alt: "송파구 주거공간 거실 시공 전후",
+      src: "/portfolio/송파구26-09-05,07/거실/시공후_거실1.JPG",
+      alt: "송파구 주거공간 거실 시공 후 내부",
     },
     sections: [
       {
@@ -963,8 +963,8 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
     location: "서울 강남구 역삼동",
     wallpaper: "광폭합지",
     preview: {
-      src: "/portfolio/역삼동/시공전후_3층_SNS.jpg",
-      alt: "역삼동 상업공간 3층 시공 전후",
+      src: "/portfolio/역삼동/3층/시공후3.JPG",
+      alt: "역삼동 상업공간 3층 아치형 창호가 있는 시공 후 내부",
     },
     sections: [
       {

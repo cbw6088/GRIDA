@@ -13,6 +13,13 @@ export const siteConfig = {
     email: "cbw60881@gmail.com",
     area: "서울 / 경기",
   },
+  business: {
+    name: "그리다, 공간",
+    owner: "최병우",
+    registrationNumber: "804-20-02349",
+  },
+  /** 시공 후 무상 A/S 기간 */
+  warranty: "1년",
   nav: [
     { href: "/", label: "홈", labelEn: "Home" },
     { href: "/introduction", label: "소개", labelEn: "Introduction" },

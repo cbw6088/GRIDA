@@ -7,7 +7,9 @@ import {
   useState,
   type ChangeEvent,
   type KeyboardEvent,
+  type RefObject,
 } from "react";
+import Link from "next/link";
 import {
   submitQuoteRequest,
   type QuoteFormState,
@@ -43,6 +45,9 @@ export function QuoteRequestForm() {
     initialQuoteFormState,
   );
   const successRef = useRef<HTMLHeadingElement>(null);
+  const consentRef = useRef<HTMLInputElement>(null);
+  const [agreed, setAgreed] = useState(false);
+  const [consentPrompt, setConsentPrompt] = useState(false);
   const [values, setValues] = useState({
     name: "",
     phone: "",
@@ -221,6 +226,22 @@ export function QuoteRequestForm() {
         />
       </div>
 
+      <PrivacyConsent
+        inputRef={consentRef}
+        checked={agreed}
+        onChange={(next) => {
+          setAgreed(next);
+          if (next) setConsentPrompt(false);
+        }}
+        error={
+          consentPrompt && !agreed
+            ? "개인정보 수집·이용에 동의해야 견적 요청을 보낼 수 있습니다."
+            : !agreed
+              ? state.fieldErrors.privacyConsent
+              : undefined
+        }
+      />
+
       {state.status === "error" ? (
         <p role="alert" className="mt-5 text-sm text-[#8d3b32]">
           {state.message}
@@ -230,11 +251,93 @@ export function QuoteRequestForm() {
       <button
         type="submit"
         disabled={pending}
-        className="mt-6 inline-flex h-11 items-center bg-foreground px-5 text-sm text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-85 disabled:translate-y-0 disabled:opacity-60"
+        aria-disabled={!agreed || undefined}
+        onClick={(event) => {
+          if (agreed) return;
+          event.preventDefault();
+          setConsentPrompt(true);
+          consentRef.current?.focus();
+        }}
+        className={`mt-6 inline-flex h-11 items-center bg-foreground px-5 text-sm text-white transition-all duration-300 disabled:opacity-60 ${
+          agreed
+            ? "hover:-translate-y-0.5 hover:opacity-85"
+            : "cursor-not-allowed opacity-35"
+        }`}
       >
         {pending ? "보내는 중" : "견적 요청"}
       </button>
     </form>
+  );
+}
+
+const privacyConsentSummary = [
+  {
+    label: "수집 항목",
+    value:
+      "필수: 이름, 연락처, 시공 공간 / 선택: 평수, 방 개수, 기존 벽지, 희망 일정, 위치, 관심 벽지, 추가로 남긴 내용",
+  },
+  { label: "수집 목적", value: "견적 상담, 시공 일정 안내를 위한 연락" },
+  {
+    label: "보유 기간",
+    value: "상담 종료 후 1년 (시공한 경우 무상 A/S 기간 종료 시까지) 보관 뒤 파기",
+  },
+] as const;
+
+function PrivacyConsent({
+  inputRef,
+  checked,
+  onChange,
+  error,
+}: {
+  inputRef: RefObject<HTMLInputElement | null>;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  error?: string;
+}) {
+  const errorId = "quote-privacy-error";
+
+  return (
+    <div className="mt-6 border border-line bg-soft/40 px-4 py-4">
+      <label className="flex cursor-pointer items-start gap-3 text-sm text-foreground">
+        <input
+          ref={inputRef}
+          type="checkbox"
+          name="privacyConsent"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className="mt-0.5 h-4 w-4 shrink-0 accent-foreground"
+        />
+        <span className="break-keep leading-6">
+          개인정보 수집·이용에 동의합니다{" "}
+          <span className="text-muted">(필수)</span>
+        </span>
+      </label>
+      <dl className="mt-3 grid gap-1.5 pl-7 text-xs leading-5 text-muted">
+        {privacyConsentSummary.map((item) => (
+          <div key={item.label} className="flex gap-2">
+            <dt className="shrink-0 text-foreground/70">{item.label}</dt>
+            <dd className="break-keep">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 pl-7 text-xs leading-5 text-muted">
+        동의하지 않으실 수 있으나, 이 경우 견적 요청을 보낼 수 없습니다.
+        전화나 문자로는 동의 없이도 상담 가능합니다.{" "}
+        <Link
+          href="/privacy"
+          className="underline underline-offset-2 transition-colors hover:text-foreground"
+        >
+          개인정보처리방침
+        </Link>
+      </p>
+      {error ? (
+        <p id={errorId} role="alert" className="mt-3 pl-7 text-sm text-[#8d3b32]">
+          {error}
+        </p>
+      ) : null}
+    </div>
   );
 }
 

@@ -8,6 +8,7 @@ const staticPaths: { path: string; priority: number }[] = [
   ...siteConfig.nav
     .filter((item) => item.href !== "/")
     .map((item) => ({ path: item.href, priority: 0.9 })),
+  { path: "/privacy", priority: 0.2 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

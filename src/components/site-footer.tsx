@@ -4,6 +4,7 @@ import { siteConfig } from "@/lib/site";
 
 export function SiteFooter() {
   const { phoneDisplay, phoneTel, email, area } = siteConfig.contact;
+  const { business } = siteConfig;
 
   return (
     <footer className="border-t border-line px-5 sm:px-8">
@@ -62,6 +63,19 @@ export function SiteFooter() {
             </Link>
           ))}
         </nav>
+      </div>
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 border-t border-line py-6 text-xs leading-5 text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p className="flex flex-wrap gap-x-3 gap-y-1">
+          <span>상호 {business.name}</span>
+          <span>대표 {business.owner}</span>
+          <span>사업자등록번호 {business.registrationNumber}</span>
+        </p>
+        <Link
+          href="/privacy"
+          className="font-medium text-foreground/80 transition-colors hover:text-foreground"
+        >
+          개인정보처리방침
+        </Link>
       </div>
     </footer>
   );
