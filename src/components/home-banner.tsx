@@ -26,7 +26,7 @@ export function HomeBanner() {
         <div className="absolute inset-0 hidden md:block" style={{ background: shadeDesktop }} />
       </div>
 
-      <div className="mx-auto w-full max-w-6xl px-4 pb-20 pt-10 sm:px-8 md:py-16">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-28 pt-10 sm:px-8 md:py-16">
         <p className="text-[13px] font-medium tracking-[0.2em] text-[#a87b55]">
           {homeHero.kicker}
         </p>
