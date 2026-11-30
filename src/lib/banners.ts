@@ -1,33 +1,21 @@
-export type HomeBanner = {
-  id: string;
-  kicker: string;
-  title: string;
-  description: string;
-  href: string;
-  cta: string;
-  image: string;
-  imageAlt: string;
+export type HomeHeroFeature = {
+  icon: "layers" | "shield" | "pin";
+  /** 두 줄로 표시 */
+  lines: [string, string];
 };
 
-export const homeBanners: HomeBanner[] = [
-  {
-    id: "estimate",
-    kicker: "견적 상담",
-    title: "무료 견적 요청하기",
-    description: "공간에 맞는 도배 견적을 부담 없이 받아 보세요.",
-    href: "/contact#quote",
-    cta: "무료 견적 문의",
-    image: "/banners/wallpaper-roll.jpg",
-    imageAlt: "파스텔 톤 도배지가 롤러처럼 풀리는 모습",
-  },
-  {
-    id: "site",
-    kicker: "시공 사례",
-    title: "시공 현장 확인하기",
-    description: "실제 시공 과정과 마감된 공간을 살펴보세요.",
-    href: "/portfolio",
-    cta: "현장 보기",
-    image: "/banners/construction.jpg",
-    imageAlt: "아치형 창호가 있는 도배 시공 현장",
-  },
-];
+export const homeHero = {
+  kicker: "서울 · 경기 도배 시공",
+  titleLines: ["공간을 그리고,", "벽을 완성합니다"],
+  description:
+    "바탕 작업부터 이음새 마감까지 꼼꼼하게. 우리 집에 맞는 도배 견적을 부담 없이 받아 보세요.",
+  primary: { href: "/contact#quote", label: "무료 견적 문의" },
+  secondary: { href: "/portfolio", label: "시공 사례 보기" },
+  /** 좌우 반전해서 사용 (글자 쪽이 비도록) */
+  image: "/banners/construction.jpg",
+  features: [
+    { icon: "layers", lines: ["꼼꼼한", "바탕 작업"] },
+    { icon: "shield", lines: ["1년", "무상 A/S"] },
+    { icon: "pin", lines: ["서울 · 경기", "출장 견적"] },
+  ] satisfies HomeHeroFeature[],
+};
