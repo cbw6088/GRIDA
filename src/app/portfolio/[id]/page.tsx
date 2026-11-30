@@ -5,8 +5,11 @@ import { PortfolioProjectGallery } from "@/components/portfolio-project-gallery"
 import {
   formatWallpaperDetail,
   getCategoryLabel,
+  getPortfolioFilterHref,
+  getPortfolioFilterLabel,
   getProjectById,
   getProjectDetailFacts,
+  getProjectFilterIds,
   getProjectHref,
   parseProjectId,
   portfolioProjects,
@@ -115,6 +118,18 @@ export default async function PortfolioDetailPage({
         {project.details?.note ? (
           <p className="mt-3 text-sm text-muted">*{project.details.note}</p>
         ) : null}
+        <ul className="mt-5 flex flex-wrap gap-2" aria-label="이 사례의 분류">
+          {getProjectFilterIds(project).map((filterId) => (
+            <li key={filterId}>
+              <Link
+                href={getPortfolioFilterHref(filterId)}
+                className="inline-flex h-8 items-center border border-line px-3 text-sm text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+              >
+                #{getPortfolioFilterLabel(filterId)}
+              </Link>
+            </li>
+          ))}
+        </ul>
         <div className="mt-6 h-px w-12 bg-foreground" />
 
         <PortfolioProjectGallery project={project} />

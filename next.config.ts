@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: projectRoot,
   },
+  experimental: {
+    serverActions: {
+      // 견적 요청에 현장 사진(압축 후 최대 5장)을 함께 받기 위해 기본 1MB에서 올림
+      bodySizeLimit: "10mb",
+    },
+  },
   async redirects() {
     return [
       {

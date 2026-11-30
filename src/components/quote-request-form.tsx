@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  startTransition,
   useActionState,
   useEffect,
   useRef,
@@ -25,6 +26,12 @@ import {
   shiftMonth,
   weekdayLabels,
 } from "@/lib/quote-schedule";
+import {
+  MAX_QUOTE_PHOTO_BYTES,
+  MAX_QUOTE_PHOTOS,
+  MAX_QUOTE_PHOTOS_TOTAL_BYTES,
+  QUOTE_PHOTO_MAX_EDGE,
+} from "@/lib/quote-photos";
 
 const initialQuoteFormState: QuoteFormState = {
   status: "idle",
@@ -47,6 +54,7 @@ export function QuoteRequestForm() {
   const successRef = useRef<HTMLHeadingElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
   const [agreed, setAgreed] = useState(false);
+  const [photos, setPhotos] = useState<QuotePhoto[]>([]);
   const [consentPrompt, setConsentPrompt] = useState(false);
   const [values, setValues] = useState({
     name: "",
@@ -92,7 +100,24 @@ export function QuoteRequestForm() {
   }
 
   return (
-    <form action={formAction} className="relative border border-line bg-white px-5 py-6 sm:px-8 sm:py-8">
+    <form
+      onSubmit={(event) => {
+        // action 대신 onSubmit: 실패 시 React의 자동 폼 초기화로 동의 체크가 풀리지 않게
+        event.preventDefault();
+        if (!agreed) {
+          setConsentPrompt(true);
+          consentRef.current?.focus();
+          return;
+        }
+        const formData = new FormData(event.currentTarget);
+        formData.delete("photos");
+        for (const photo of photos) {
+          formData.append("photos", photo.file, photo.file.name);
+        }
+        startTransition(() => formAction(formData));
+      }}
+      className="relative border border-line bg-white px-5 py-6 sm:px-8 sm:py-8"
+    >
       <div className="sr-only" aria-hidden="true">
         <label>
           웹사이트
@@ -224,6 +249,11 @@ export function QuoteRequestForm() {
           onChange={update}
           error={state.fieldErrors.note}
         />
+        <PhotoField
+          photos={photos}
+          onChange={setPhotos}
+          error={state.fieldErrors.photos}
+        />
       </div>
 
       <PrivacyConsent
@@ -270,11 +300,187 @@ export function QuoteRequestForm() {
   );
 }
 
+type QuotePhoto = { id: string; file: File; url: string };
+
+async function shrinkPhoto(file: File): Promise<File> {
+  const bitmap = await createImageBitmap(file, {
+    imageOrientation: "from-image",
+  });
+  const scale = Math.min(
+    1,
+    QUOTE_PHOTO_MAX_EDGE / Math.max(bitmap.width, bitmap.height),
+  );
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("canvas unavailable");
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  let blob: Blob | null = null;
+  for (const quality of [0.82, 0.7, 0.55]) {
+    blob = await new Promise<Blob | null>((resolve) =>
+      canvas.toBlob(resolve, "image/jpeg", quality),
+    );
+    if (blob && blob.size <= MAX_QUOTE_PHOTO_BYTES) break;
+  }
+  if (!blob || blob.size > MAX_QUOTE_PHOTO_BYTES) {
+    throw new Error("photo too large");
+  }
+
+  const baseName = file.name.replace(/\.[^.]+$/, "") || "photo";
+  return new File([blob], `${baseName}.jpg`, { type: "image/jpeg" });
+}
+
+function PhotoField({
+  photos,
+  onChange,
+  error,
+}: {
+  photos: QuotePhoto[];
+  onChange: (photos: QuotePhoto[]) => void;
+  error?: string;
+}) {
+  const [busy, setBusy] = useState(false);
+  const [localError, setLocalError] = useState("");
+  const photosRef = useRef(photos);
+  const errorId = "quote-photos-error";
+  const shownError = localError || error;
+  const remaining = MAX_QUOTE_PHOTOS - photos.length;
+
+  useEffect(() => {
+    photosRef.current = photos;
+  }, [photos]);
+
+  useEffect(
+    () => () => {
+      for (const photo of photosRef.current) URL.revokeObjectURL(photo.url);
+    },
+    [],
+  );
+
+  async function addFiles(fileList: FileList | null) {
+    const files = Array.from(fileList ?? []);
+    if (files.length === 0) return;
+    setLocalError("");
+
+    if (files.length > remaining) {
+      setLocalError(`사진은 최대 ${MAX_QUOTE_PHOTOS}장까지 올릴 수 있습니다.`);
+    }
+
+    setBusy(true);
+    const added: QuotePhoto[] = [];
+    let failed = 0;
+    for (const file of files.slice(0, Math.max(0, remaining))) {
+      try {
+        const shrunk = await shrinkPhoto(file);
+        added.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+          file: shrunk,
+          url: URL.createObjectURL(shrunk),
+        });
+      } catch {
+        failed += 1;
+      }
+    }
+    setBusy(false);
+
+    if (failed > 0) {
+      setLocalError(
+        "올릴 수 없는 사진이 있습니다. JPG·PNG 사진으로 다시 선택해 주세요.",
+      );
+    }
+
+    const next = [...photosRef.current, ...added];
+    const total = next.reduce((sum, photo) => sum + photo.file.size, 0);
+    if (total > MAX_QUOTE_PHOTOS_TOTAL_BYTES) {
+      for (const photo of added) URL.revokeObjectURL(photo.url);
+      setLocalError("사진 용량이 너무 큽니다. 장수를 줄여 주세요.");
+      return;
+    }
+    onChange(next);
+  }
+
+  function remove(id: string) {
+    const target = photos.find((photo) => photo.id === id);
+    if (target) URL.revokeObjectURL(target.url);
+    setLocalError("");
+    onChange(photos.filter((photo) => photo.id !== id));
+  }
+
+  return (
+    <div className="sm:col-span-2">
+      <p className="text-sm text-foreground">
+        현장 사진{" "}
+        <span className="text-muted">
+          (선택, 최대 {MAX_QUOTE_PHOTOS}장)
+        </span>
+      </p>
+      <p className="mt-1 text-xs leading-5 text-muted">
+        벽 상태가 보이게 찍어 보내 주시면 견적이 더 정확해집니다.
+      </p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {photos.map((photo, index) => (
+          <div
+            key={photo.id}
+            className="relative h-20 w-20 overflow-hidden border border-line bg-soft"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- 업로드 전 로컬 미리보기 */}
+            <img
+              src={photo.url}
+              alt={`첨부한 현장 사진 ${index + 1}`}
+              className="h-full w-full object-cover"
+            />
+            <button
+              type="button"
+              onClick={() => remove(photo.id)}
+              aria-label={`현장 사진 ${index + 1} 삭제`}
+              className="absolute right-0 top-0 flex h-6 w-6 items-center justify-center bg-foreground/80 text-xs text-white"
+            >
+              ×
+            </button>
+          </div>
+        ))}
+        {remaining > 0 ? (
+          <label
+            className={`flex h-20 w-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-line text-xs text-muted transition-colors hover:border-foreground/40 hover:text-foreground ${
+              busy ? "pointer-events-none opacity-60" : ""
+            }`}
+          >
+            <span className="text-lg leading-none">+</span>
+            {busy ? "준비 중" : "사진 추가"}
+            <input
+              type="file"
+              accept="image/*"
+              multiple
+              disabled={busy}
+              aria-describedby={shownError ? errorId : undefined}
+              onChange={(event) => {
+                void addFiles(event.target.files);
+                event.target.value = "";
+              }}
+              className="sr-only"
+            />
+          </label>
+        ) : null}
+      </div>
+      {shownError ? (
+        <p id={errorId} role="alert" className="mt-2 text-sm text-[#8d3b32]">
+          {shownError}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 const privacyConsentSummary = [
   {
     label: "수집 항목",
     value:
-      "필수: 이름, 연락처, 시공 공간 / 선택: 평수, 방 개수, 기존 벽지, 희망 일정, 위치, 관심 벽지, 추가로 남긴 내용",
+      "필수: 이름, 연락처, 시공 공간 / 선택: 평수, 방 개수, 기존 벽지, 희망 일정, 위치, 관심 벽지, 추가로 남긴 내용, 현장 사진",
   },
   { label: "수집 목적", value: "견적 상담, 시공 일정 안내를 위한 연락" },
   {

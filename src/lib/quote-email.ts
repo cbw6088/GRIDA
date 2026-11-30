@@ -12,6 +12,7 @@ export type QuoteEmailInput = {
   location: string;
   wallpaper: string;
   note: string;
+  photoCount: number;
   receivedAt: Date;
 };
 
@@ -38,6 +39,10 @@ export function buildQuoteEmail(input: QuoteEmailInput) {
     { label: "희망 일정", value: input.scheduleLabel },
     { label: "위치", value: input.location },
     { label: "관심 벽지", value: input.wallpaper },
+    {
+      label: "현장 사진",
+      value: input.photoCount > 0 ? `${input.photoCount}장 (메일 첨부)` : "",
+    },
   ];
 
   return {

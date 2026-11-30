@@ -1,19 +1,22 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { OptimizedImage } from "@/components/optimized-image";
-import { useMemo, useState } from "react";
 import {
   formatProjectFacts,
   getCategoryLabel,
+  getProjectFilterIds,
   getProjectHref,
-  portfolioCategories,
+  isPortfolioFilterId,
+  portfolioFilters,
   portfolioProjects,
-  type PortfolioCategoryId,
+  type PortfolioFilterId,
   type PortfolioProject,
 } from "@/lib/portfolio";
 
-type FilterId = "all" | PortfolioCategoryId;
+type FilterId = "all" | PortfolioFilterId;
 
 function PortfolioCard({
   project,
@@ -23,7 +26,9 @@ function PortfolioCard({
   priority?: boolean;
 }) {
   const categoryLabel = getCategoryLabel(project.category);
-  const facts = formatProjectFacts(project);
+  const facts = [formatProjectFacts(project), project.flooring ? "장판" : ""]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <li className="group">
@@ -64,42 +69,46 @@ function PortfolioCard({
   );
 }
 
-export function PortfolioGrid() {
-  const [activeFilter, setActiveFilter] = useState<FilterId>("all");
+function PortfolioGridView({
+  activeFilter,
+  onSelect,
+}: {
+  activeFilter: FilterId;
+  onSelect?: (filter: FilterId) => void;
+}) {
+  const filteredProjects =
+    activeFilter === "all"
+      ? portfolioProjects
+      : portfolioProjects.filter((project) =>
+          getProjectFilterIds(project).includes(activeFilter),
+        );
 
-  const filteredProjects = useMemo(() => {
-    if (activeFilter === "all") return portfolioProjects;
-    return portfolioProjects.filter((project) => project.category === activeFilter);
-  }, [activeFilter]);
+  const filters: { id: FilterId; label: string }[] = [
+    { id: "all", label: "전체" },
+    ...portfolioFilters,
+  ];
 
   return (
     <>
-      <div className="mt-10 flex flex-wrap gap-2">
-        <button
-          type="button"
-          onClick={() => setActiveFilter("all")}
-          className={`inline-flex h-9 items-center border px-3 text-sm transition-colors ${
-            activeFilter === "all"
-              ? "border-foreground bg-foreground text-white"
-              : "border-line text-muted hover:border-foreground/30 hover:text-foreground"
-          }`}
-        >
-          전체
-        </button>
-        {portfolioCategories.map((category) => (
-          <button
-            key={category.id}
-            type="button"
-            onClick={() => setActiveFilter(category.id)}
-            className={`inline-flex h-9 items-center border px-3 text-sm transition-colors ${
-              activeFilter === category.id
-                ? "border-foreground bg-foreground text-white"
-                : "border-line text-muted hover:border-foreground/30 hover:text-foreground"
-            }`}
-          >
-            {category.label}
-          </button>
-        ))}
+      <div className="mt-10 flex flex-wrap gap-2" role="group" aria-label="시공 사례 필터">
+        {filters.map((filter) => {
+          const selected = activeFilter === filter.id;
+          return (
+            <button
+              key={filter.id}
+              type="button"
+              aria-pressed={selected}
+              onClick={() => onSelect?.(filter.id)}
+              className={`inline-flex h-9 items-center border px-3 text-sm transition-colors ${
+                selected
+                  ? "border-foreground bg-foreground text-white"
+                  : "border-line text-muted hover:border-foreground/30 hover:text-foreground"
+              }`}
+            >
+              {filter.label}
+            </button>
+          );
+        })}
       </div>
 
       {filteredProjects.length > 0 ? (
@@ -121,5 +130,33 @@ export function PortfolioGrid() {
         </div>
       )}
     </>
+  );
+}
+
+function PortfolioGridWithParams() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const param = searchParams.get("filter");
+  const activeFilter: FilterId = isPortfolioFilterId(param) ? param : "all";
+
+  return (
+    <PortfolioGridView
+      activeFilter={activeFilter}
+      onSelect={(filter) => {
+        const href =
+          filter === "all" ? pathname : `${pathname}?filter=${filter}`;
+        router.replace(href, { scroll: false });
+      }}
+    />
+  );
+}
+
+/** URL의 ?filter= 값으로 필터를 고릅니다. 정적 HTML에는 전체 목록이 담깁니다. */
+export function PortfolioGrid() {
+  return (
+    <Suspense fallback={<PortfolioGridView activeFilter="all" />}>
+      <PortfolioGridWithParams />
+    </Suspense>
   );
 }

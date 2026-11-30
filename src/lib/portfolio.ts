@@ -1,8 +1,4 @@
-export type PortfolioCategoryId =
-  | "residential"
-  | "commercial"
-  | "new-build"
-  | "maintenance";
+export type PortfolioCategoryId = "residential" | "commercial";
 
 export type PortfolioCategory = {
   id: PortfolioCategoryId;
@@ -39,6 +35,8 @@ export type PortfolioProject = {
   wallpaper?: string;
   /** 제품명·품번 등 상세 표기 */
   wallpaperProduct?: string;
+  /** 장판 시공을 함께 진행한 현장 */
+  flooring?: boolean;
   summary?: string;
   scope?: string[];
   preview: PortfolioImage;
@@ -56,8 +54,20 @@ export type PortfolioProject = {
 export const portfolioCategories: PortfolioCategory[] = [
   { id: "residential", label: "주거 공간" },
   { id: "commercial", label: "상업 공간" },
-  { id: "new-build", label: "신축" },
-  { id: "maintenance", label: "유지 보수" },
+];
+
+export type PortfolioFilterId =
+  | PortfolioCategoryId
+  | "silk"
+  | "hapji"
+  | "flooring";
+
+export const portfolioFilters: { id: PortfolioFilterId; label: string }[] = [
+  { id: "residential", label: "주거" },
+  { id: "commercial", label: "상업" },
+  { id: "silk", label: "실크" },
+  { id: "hapji", label: "합지" },
+  { id: "flooring", label: "장판" },
 ];
 
 const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
@@ -174,6 +184,7 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
       src: "/portfolio/강동구 26-11-21/안방/시공후_안방.JPG",
       alt: "강동구 주거공간 안방 시공 후 내부",
     },
+    flooring: true,
     details: {
       area: "9평",
       note: "장판 시공 포함",
@@ -486,6 +497,7 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
       src: "/portfolio/은평구 26-10-17/안방/시공후_안방1.JPG",
       alt: "은평구 주거공간 안방 시공 후 내부",
     },
+    flooring: true,
     details: {
       area: "13평",
       note: "장판 시공 포함",
@@ -534,6 +546,7 @@ const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
       src: "/portfolio/중곡동 26-10-14,15/사무실/시공후_사무실1.JPG",
       alt: "중곡동 상업공간 사무실 시공 후 내부",
     },
+    flooring: true,
     details: {
       area: "34평",
       note: "장판 시공 포함",
@@ -1076,6 +1089,29 @@ export function formatProjectFacts(
     .join(" · ");
 }
 
+export function isPortfolioFilterId(value: unknown): value is PortfolioFilterId {
+  return portfolioFilters.some((filter) => filter.id === value);
+}
+
+/** 사례가 속한 필터(공간·벽지·장판) 목록 */
+export function getProjectFilterIds(
+  project: Pick<PortfolioProject, "category" | "wallpaper" | "flooring">,
+): PortfolioFilterId[] {
+  const ids: PortfolioFilterId[] = [project.category];
+  if (project.wallpaper?.includes("실크")) ids.push("silk");
+  if (project.wallpaper?.includes("합지")) ids.push("hapji");
+  if (project.flooring) ids.push("flooring");
+  return ids;
+}
+
+export function getPortfolioFilterHref(id: PortfolioFilterId) {
+  return `/portfolio?filter=${id}`;
+}
+
+export function getPortfolioFilterLabel(id: PortfolioFilterId) {
+  return portfolioFilters.find((filter) => filter.id === id)?.label ?? id;
+}
+
 export function getWallpaperGuideHref(wallpaper?: string) {
   if (
     wallpaper?.includes("합지") ||
@@ -1090,8 +1126,6 @@ export function getWallpaperGuideHref(wallpaper?: string) {
 const spaceLabels: Record<PortfolioCategoryId, string> = {
   residential: "주거",
   commercial: "상업",
-  "new-build": "신축",
-  maintenance: "유지 보수",
 };
 
 export function getSpaceLabel(id: PortfolioCategoryId) {

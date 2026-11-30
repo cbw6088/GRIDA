@@ -5,6 +5,12 @@ import {
   formatScheduleLabel,
   isSelectableSchedule,
 } from "@/lib/quote-schedule";
+import {
+  isQuotePhotoType,
+  MAX_QUOTE_PHOTO_BYTES,
+  MAX_QUOTE_PHOTOS,
+  MAX_QUOTE_PHOTOS_TOTAL_BYTES,
+} from "@/lib/quote-photos";
 import { siteConfig } from "@/lib/site";
 
 const wallpaperOptions = ["소폭합지", "광폭합지", "실크", "합지+실크", "상담 후 결정"] as const;
@@ -25,6 +31,7 @@ type QuoteField =
   | "schedule"
   | "location"
   | "note"
+  | "photos"
   | "privacyConsent";
 
 export type QuoteFormState = {
@@ -119,6 +126,20 @@ export async function submitQuoteRequest(
   if (note.length > 1000) {
     fieldErrors.note = "내용은 1000자 안으로 입력해 주세요.";
   }
+  const photos = formData
+    .getAll("photos")
+    .filter((value): value is File => value instanceof File && value.size > 0);
+  const photosTotal = photos.reduce((sum, photo) => sum + photo.size, 0);
+  if (
+    photos.length > MAX_QUOTE_PHOTOS ||
+    photos.some(
+      (photo) =>
+        !isQuotePhotoType(photo.type) || photo.size > MAX_QUOTE_PHOTO_BYTES,
+    ) ||
+    photosTotal > MAX_QUOTE_PHOTOS_TOTAL_BYTES
+  ) {
+    fieldErrors.photos = `사진은 JPG·PNG로 최대 ${MAX_QUOTE_PHOTOS}장까지 보낼 수 있습니다.`;
+  }
   if (readText(formData, "privacyConsent") !== "on") {
     fieldErrors.privacyConsent = "개인정보 수집·이용에 동의해 주세요.";
   }
@@ -156,8 +177,16 @@ export async function submitQuoteRequest(
     location,
     wallpaper,
     note,
+    photoCount: photos.length,
     receivedAt: new Date(),
   });
+
+  const attachments = await Promise.all(
+    photos.map(async (photo, index) => ({
+      filename: `site-photo-${index + 1}.${photo.type === "image/png" ? "png" : photo.type === "image/webp" ? "webp" : "jpg"}`,
+      content: Buffer.from(await photo.arrayBuffer()).toString("base64"),
+    })),
+  );
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -172,6 +201,7 @@ export async function submitQuoteRequest(
         subject: email.subject,
         html: email.html,
         text: email.text,
+        ...(attachments.length > 0 ? { attachments } : {}),
       }),
     });
 
