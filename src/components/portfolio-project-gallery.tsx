@@ -136,7 +136,13 @@ export function PortfolioProjectGallery({
                   ))}
                 </div>
               ) : section.images?.length ? (
-                <div className="mt-6 grid gap-4 sm:grid-cols-2">
+                <div
+                  className={
+                    section.images.length > 1
+                      ? "mt-6 grid gap-4 sm:grid-cols-2"
+                      : "mt-6"
+                  }
+                >
                   {section.images.map((image, index) => (
                     <GalleryFigure
                       key={`${section.title}-${image.alt}-${index}`}
@@ -147,7 +153,11 @@ export function PortfolioProjectGallery({
                         section.title === project.sections?.[0]?.title &&
                         index === 0
                       }
-                      sizes="(max-width: 640px) 100vw, 50vw"
+                      sizes={
+                        section.images!.length > 1
+                          ? "(max-width: 640px) 100vw, 50vw"
+                          : "(max-width: 1152px) 100vw, 1152px"
+                      }
                       showCaption
                     />
                   ))}
