@@ -13,7 +13,7 @@ export function HomeBanner() {
   return (
     <section
       aria-label="홈 배너"
-      className="relative isolate mt-[4.5rem] flex min-h-[40rem] items-end overflow-hidden bg-[#f7f4ef] sm:mt-20 md:items-center"
+      className="relative isolate mt-[4.5rem] flex min-h-[34rem] items-end md:min-h-[40rem] overflow-hidden bg-[#f7f4ef] sm:mt-20 md:items-center"
     >
       <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden>
         <OptimizedImage

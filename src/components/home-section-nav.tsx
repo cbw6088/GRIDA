@@ -22,6 +22,23 @@ export function HomeSectionNav() {
   const [active, setActive] = useState<SectionId | null>(null);
   const [shown, setShown] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
+  // 띠 버튼을 눌러 이동하는 동안에는 지나가는 섹션에 따라 표시가 바뀌지 않도록 고정
+  const lockRef = useRef(false);
+
+  function jumpTo(id: SectionId) {
+    setActive(id);
+    lockRef.current = true;
+    let timer = window.setTimeout(unlock, 200);
+    function onScroll() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(unlock, 150);
+    }
+    function unlock() {
+      lockRef.current = false;
+      window.removeEventListener("scroll", onScroll);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   // 모바일: 현재 섹션 항목이 목차 가운데 보이도록 옆으로 자동 스크롤
   useEffect(() => {
@@ -37,12 +54,13 @@ export function HomeSectionNav() {
   useEffect(() => {
     const banner = document.querySelector('section[aria-label="홈 배너"]');
     if (!banner) return;
-    // 배너 아래끝이 헤더(최대 80px) 위로 올라가면 띠를 보여줌
+    // 배너 아래끝이 "헤더(최대 80px) + 띠(45px) + 여유" 위로 올라가면 띠를 보여줌.
+    // 띠의 01번을 눌러 첫 섹션으로 이동해도(섹션 윗선이 띠 바로 아래) 띠가 사라지지 않게.
     const observer = new IntersectionObserver(
       ([entry]) => {
         setShown(!entry.isIntersecting && entry.boundingClientRect.top < 0);
       },
-      { rootMargin: "-80px 0px 0px 0px" },
+      { rootMargin: "-140px 0px 0px 0px" },
     );
     observer.observe(banner);
     return () => observer.disconnect();
@@ -57,6 +75,7 @@ export function HomeSectionNav() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          if (lockRef.current) return;
           if (entry.isIntersecting) setActive(entry.target.id as SectionId);
         }
       },
@@ -67,6 +86,7 @@ export function HomeSectionNav() {
     // 배너까지 다시 올라가면 선택 해제
     const first = targets[0];
     function onScroll() {
+      if (lockRef.current) return;
       if (first && first.getBoundingClientRect().top > window.innerHeight * 0.3) {
         setActive(null);
       }
@@ -99,6 +119,7 @@ export function HomeSectionNav() {
             <li key={section.id} className="h-full shrink-0">
               <a
                 href={`#${section.id}`}
+                onClick={() => jumpTo(section.id)}
                 aria-current={selected ? "location" : undefined}
                 className={`group relative flex h-full items-center gap-1.5 whitespace-nowrap text-[13px] transition-colors duration-300 motion-reduce:transition-none sm:text-sm ${
                   selected
