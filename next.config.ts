@@ -57,7 +57,8 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [32, 48, 64, 96, 128, 256],
-    qualities: [75],
+    // 90은 홈 배너 배경용 (확대해서 쓰므로 압축 깨짐을 줄임)
+    qualities: [75, 90],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
 };

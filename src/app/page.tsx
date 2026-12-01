@@ -2,6 +2,7 @@ import { OptimizedImage } from "@/components/optimized-image";
 import Link from "next/link";
 import { BlogCard } from "@/components/blog-card";
 import { HomeBanner } from "@/components/home-banner";
+import { HomeSectionNav } from "@/components/home-section-nav";
 import { blogPosts } from "@/lib/posts";
 import {
   formatProjectFacts,
@@ -19,10 +20,12 @@ export default function HomePage() {
     <main>
       <h1 className="sr-only">{siteConfig.titleDefault}</h1>
       <HomeBanner />
+      <HomeSectionNav />
 
-      <section className="relative overflow-hidden border-t border-line px-5 py-24 sm:px-8 md:py-28">
+      <section id="intro" className="scroll-mt-[7.5rem] sm:scroll-mt-32 relative overflow-hidden px-5 py-24 sm:px-8 md:py-28">
         <div
-          className="animate-soft-pulse pointer-events-none absolute -left-20 top-16 h-56 w-56 rounded-full blur-3xl"
+          // top을 충분히 내려서 흐림 효과가 섹션 윗선에서 잘려 가로줄처럼 보이지 않게
+          className="animate-soft-pulse pointer-events-none absolute -left-20 top-36 h-56 w-56 rounded-full blur-3xl"
           style={{ background: "rgba(var(--shape-sage), 0.18)" }}
           aria-hidden
         />
@@ -34,11 +37,6 @@ export default function HomePage() {
 
         <div className="relative mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <div className="relative">
-            <div
-              className="absolute -left-3 top-0 h-16 w-px"
-              style={{ background: "rgba(var(--shape-sage), 0.8)" }}
-              aria-hidden
-            />
             <p className="text-sm tracking-[0.22em] text-muted">소개</p>
             <h2 className="mt-4 text-3xl font-medium leading-snug tracking-tight text-foreground sm:text-4xl">
               벽에서 시작하는
@@ -63,14 +61,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
+      <section id="wallpaper" className="scroll-mt-[7.5rem] sm:scroll-mt-32 relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
         <div className="relative mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
           <div className="relative">
-            <div
-              className="absolute -left-3 top-0 h-16 w-px"
-              style={{ background: "rgba(var(--shape-clay), 0.85)" }}
-              aria-hidden
-            />
             <p className="text-sm tracking-[0.22em] text-muted">도배지</p>
             <h2 className="mt-4 text-3xl font-medium leading-snug tracking-tight text-foreground sm:text-4xl">
               공간에 맞는
@@ -96,7 +89,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
+      <section id="works" className="scroll-mt-[7.5rem] sm:scroll-mt-32 relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
         <div className="mx-auto w-full max-w-6xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -162,7 +155,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
+      <section id="blog" className="scroll-mt-[7.5rem] sm:scroll-mt-32 relative border-t border-line px-5 py-24 sm:px-8 md:py-28">
         <div className="mx-auto w-full max-w-6xl">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -192,7 +185,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden border-t border-line px-5 py-24 sm:px-8 md:py-28">
+      <section id="contact" className="scroll-mt-[7.5rem] sm:scroll-mt-32 relative overflow-hidden border-t border-line px-5 py-24 sm:px-8 md:py-28">
         <div
           className="animate-orb-breathe pointer-events-none absolute -right-16 top-0 h-64 w-64 rounded-full blur-3xl"
           style={{ background: "rgba(var(--shape-slate), 0.2)" }}
@@ -214,20 +207,43 @@ export default function HomePage() {
 
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
           <div>
-            <p className="text-sm tracking-[0.22em] text-muted">연락하기</p>
+            <p className="text-sm tracking-[0.22em] text-muted">문의하기</p>
             <h2 className="mt-4 text-3xl font-medium tracking-tight text-foreground sm:text-4xl">
-              공간을 함께 그려 볼까요?
+              무료 견적 문의
             </h2>
             <p className="mt-4 max-w-md text-pretty break-keep text-muted">
-              상담과 견적 문의는 언제든 남겨 주세요.
+              평수와 방 개수, 현장 사진 몇 장만 남겨 주시면 확인 후 견적을
+              안내해 드립니다.
             </p>
           </div>
-          <Link
-            href="/contact"
-            className="relative inline-flex h-11 items-center bg-foreground px-5 text-sm text-white transition-all duration-300 hover:-translate-y-0.5 hover:opacity-85"
-          >
-            연락하기
-          </Link>
+          <div className="relative flex flex-wrap items-center gap-6 md:gap-9">
+            <Link
+              href="/contact#quote"
+              className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-foreground px-[26px] text-[15px] font-medium text-white transition-opacity duration-300 hover:opacity-90"
+            >
+              견적 요청하기
+              <span
+                aria-hidden
+                className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5 motion-reduce:transition-none"
+              >
+                →
+              </span>
+            </Link>
+            <a
+              href={`tel:${siteConfig.contact.phoneTel}`}
+              className="group relative pb-[3px] text-[15px] text-foreground"
+            >
+              전화 상담 {siteConfig.contact.phoneDisplay}
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-px bg-foreground/30"
+              />
+              <span
+                aria-hidden
+                className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-foreground transition-transform duration-500 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+              />
+            </a>
+          </div>
         </div>
       </section>
     </main>
