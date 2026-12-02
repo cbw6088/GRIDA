@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 /** 헤더의 페이지 메뉴와 겹치지 않도록 홈 섹션 제목에 맞춘 목차 이름 */
 export const homeSections = [
-  { id: "intro", label: "우리 이야기" },
+  { id: "intro", label: "시공 방식" },
   { id: "wallpaper", label: "벽지 고르기" },
   { id: "works", label: "최근 시공" },
   { id: "blog", label: "도배 전에 읽기" },
