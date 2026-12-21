@@ -72,6 +72,117 @@ export const portfolioFilters: { id: PortfolioFilterId; label: string }[] = [
 
 const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
   {
+    title: "이태원 상업공간",
+    category: "commercial",
+    location: "서울 이태원",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6961-3",
+    preview: {
+      src: "/portfolio/이태원 26-12-19/시공후.JPG",
+      alt: "이태원 상업공간 시공 후 내부",
+    },
+    details: {
+      area: "10평",
+    },
+    sections: [
+      {
+        title: "내부",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/이태원 26-12-19/시공전후_SNS.jpg",
+            alt: "내부 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
+    title: "다산동 상업공간",
+    category: "commercial",
+    location: "다산동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6961-1",
+    preview: {
+      src: "/portfolio/다산동 26-12-17,18/홀/시공후_홀.JPG",
+      alt: "다산동 상업공간 홀 시공 후 내부",
+    },
+    details: {
+      area: "27평",
+    },
+    sections: [
+      {
+        title: "홀",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-17,18/홀/시공전후_홀_SNS.jpg",
+            alt: "홀 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "방",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-17,18/방/시공전후_방_SNS.jpg",
+            alt: "방 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
+    title: "휘경동 상업공간",
+    category: "commercial",
+    location: "동대문구 휘경동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6961-2",
+    preview: {
+      src: "/portfolio/휘경동 26-12-14,15/홀/시공후_홀1.JPG",
+      alt: "휘경동 상업공간 홀 시공 후 내부",
+    },
+    details: {
+      area: "25평",
+    },
+    sections: [
+      {
+        title: "홀 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/휘경동 26-12-14,15/홀/시공전후_홀1_SNS.jpg",
+            alt: "홀 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "홀 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/휘경동 26-12-14,15/홀/시공전후_홀2_SNS.jpg",
+            alt: "홀 2 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "입구",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/휘경동 26-12-14,15/입구/시공전후_입구_SNS.jpg",
+            alt: "입구 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
     title: "관악구 주거공간",
     category: "residential",
     location: "관악구",
