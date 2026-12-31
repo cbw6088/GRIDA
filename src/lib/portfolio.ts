@@ -72,6 +72,254 @@ export const portfolioFilters: { id: PortfolioFilterId; label: string }[] = [
 
 const portfolioProjectEntries: Omit<PortfolioProject, "id">[] = [
   {
+    title: "신림동 주거공간",
+    category: "residential",
+    location: "관악구 신림동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6983-1",
+    preview: {
+      src: "/portfolio/관악구 26-12-30/거실/시공후_거실.JPG",
+      alt: "신림동 주거공간 거실 시공 후 내부",
+    },
+    details: {
+      area: "13평",
+    },
+    sections: [
+      {
+        title: "거실",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/관악구 26-12-30/거실/시공전후_거실_SNS.jpg",
+            alt: "거실 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "안방",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/관악구 26-12-30/안방/시공전후_안방_SNS.jpg",
+            alt: "안방 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "작은방 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/관악구 26-12-30/작은방1/시공전후_작은방1_SNS.jpg",
+            alt: "작은방 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "작은방 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/관악구 26-12-30/작은방2/시공전후_작은방2_SNS.jpg",
+            alt: "작은방 2 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
+    title: "보문동 주거공간",
+    category: "residential",
+    location: "성북구 보문동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6985-1",
+    preview: {
+      src: "/portfolio/보문동 26-12-24/거실/시공후_거실1.JPG",
+      alt: "보문동 주거공간 거실 시공 후 내부",
+    },
+    details: {
+      area: "15평",
+    },
+    sections: [
+      {
+        title: "거실 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/보문동 26-12-24/거실/시공전후_거실1_SNS.jpg",
+            alt: "거실 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "거실 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/보문동 26-12-24/거실/시공전후_거실2_SNS.jpg",
+            alt: "거실 2 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "안방",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/보문동 26-12-24/안방/시공전후_안방_SNS.jpg",
+            alt: "안방 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "작은방 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/보문동 26-12-24/작은방1/시공전후_작은방1_SNS.jpg",
+            alt: "작은방 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "작은방 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/보문동 26-12-24/작은방2/시공전후_작은방2_SNS.jpg",
+            alt: "작은방 2 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
+    title: "대치동 주거공간",
+    category: "residential",
+    location: "강남구 대치동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6983-1",
+    preview: {
+      src: "/portfolio/대치동 26-12-23/거실/시공후_거실.JPG",
+      alt: "대치동 주거공간 거실 시공 후 내부",
+    },
+    details: {
+      area: "18평",
+    },
+    sections: [
+      {
+        title: "거실",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/대치동 26-12-23/거실/시공전후_거실_SNS.jpg",
+            alt: "거실 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "안방",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/대치동 26-12-23/안방/시공전후_안방_SNS.jpg",
+            alt: "안방 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "방 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/대치동 26-12-23/방1/시공전후_방1_SNS.jpg",
+            alt: "방 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "방 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/대치동 26-12-23/방2/시공전후_방2_SNS.jpg",
+            alt: "방 2 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "복도",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/대치동 26-12-23/복도/시공전후_복도_SNS.jpg",
+            alt: "복도 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
+    title: "다산동 상업공간",
+    category: "commercial",
+    location: "남양주시 다산동",
+    wallpaper: "광폭합지",
+    wallpaperProduct: "제일벽지 6985-2",
+    preview: {
+      src: "/portfolio/다산동 26-12-22/홀1/시공후_홀1.JPG",
+      alt: "다산동 상업공간 홀 시공 후 내부",
+    },
+    details: {
+      area: "23평",
+    },
+    sections: [
+      {
+        title: "홀 1",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-22/홀1/시공전후_홀1_SNS.jpg",
+            alt: "홀 1 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "홀 2",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-22/홀2/시공전후_홀2_SNS.jpg",
+            alt: "홀 2 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "복도",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-22/복도/시공전후_복도_SNS.jpg",
+            alt: "복도 시공 전후",
+          },
+        ],
+      },
+      {
+        title: "방",
+        phases: [],
+        images: [
+          {
+            src: "/portfolio/다산동 26-12-22/방/시공전후_방_SNS.jpg",
+            alt: "방 시공 전후",
+          },
+        ],
+      },
+    ],
+    featured: true,
+  },
+  {
     title: "이태원 상업공간",
     category: "commercial",
     location: "서울 이태원",
